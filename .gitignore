@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# agent status (runtime state, do not commit)
+agent-config/STATUS.json

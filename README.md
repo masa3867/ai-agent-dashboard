@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Agent Dashboard
 
-## Getting Started
+Claude Code マルチエージェント構成のステータス監視・設定ファイル閲覧ダッシュボード。
 
-First, run the development server:
+クローンして起動するだけで、エージェントの稼働状況をリアルタイムで確認できます。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 機能
+
+- **エージェントステータス監視** — CEO / CoS / Dev / Business / Review / Research の各エージェントの稼働状況をリアルタイム表示（30秒自動更新）
+- **設定ファイル閲覧** — `agent-config/` 配下の CLAUDE.md ファイルをダッシュボード上で確認
+- **ダークモード対応**
+
+## ディレクトリ構成
+
+```
+ai-agent-dashboard/
+├── agent-config/          # エージェント設定ファイル（カスタマイズしてください）
+│   ├── CLAUDE.md          # Agent Team Charter（共通ルール）
+│   ├── LEARNINGS.md       # 学習・改善ログ
+│   ├── OPERATIONS.md      # 現在の優先タスク
+│   ├── FINANCES.md        # 収支・コスト管理
+│   ├── STATUS.json        # エージェント稼働状態（自動更新）
+│   ├── ceo/CLAUDE.md
+│   ├── chief-of-staff/CLAUDE.md
+│   ├── dev/               # Dev Swarm（Lead / Frontend / Backend / DevOps）
+│   ├── business/          # Business Swarm（Marketing / Finance / Content）
+│   ├── review/            # Review Swarm（Code / Security）
+│   └── research/CLAUDE.md
+└── src/
+    ├── app/
+    │   ├── page.tsx                    # ダッシュボード画面
+    │   └── api/agents/
+    │       ├── config/route.ts         # 設定ファイル取得API
+    │       └── status/route.ts         # ステータス取得API
+    └── components/ui/Button.tsx
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## セットアップ
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# 1. クローン
+git clone https://github.com/masa3867/ai-agent-dashboard.git
+cd ai-agent-dashboard
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# 2. 依存パッケージをインストール
+npm install
 
-## Learn More
+# 3. 開発サーバーを起動
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+ブラウザで http://localhost:3000 を開いてください。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## カスタマイズ
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### エージェント設定ファイルの編集
 
-## Deploy on Vercel
+`agent-config/` 配下の Markdown ファイルを自分のチーム・プロジェクトに合わせて編集してください。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### ステータスの更新
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`agent-config/STATUS.json` を更新するとダッシュボードに反映されます。Claude Code のスクリプトや外部ツールから自動更新可能です。
+
+```json
+{
+  "updatedAt": "2026-07-01T10:00:00.000Z",
+  "current": {
+    "ceo":      { "name": "AI CEO",          "status": "idle",    "task": null, "startedAt": null },
+    "cos":      { "name": "Chief of Staff",  "status": "running", "task": "タスク調整中", "startedAt": "2026-07-01T09:50:00.000Z" },
+    "dev":      { "name": "Dev Lead",        "status": "idle",    "task": null, "startedAt": null },
+    "frontend": { "name": "Frontend",        "status": "idle",    "task": null, "startedAt": null },
+    "backend":  { "name": "Backend",         "status": "idle",    "task": null, "startedAt": null },
+    "devops":   { "name": "DevOps",          "status": "idle",    "task": null, "startedAt": null },
+    "marketing":{ "name": "Marketing",       "status": "idle",    "task": null, "startedAt": null },
+    "finance":  { "name": "Finance",         "status": "idle",    "task": null, "startedAt": null },
+    "content":  { "name": "Content",         "status": "idle",    "task": null, "startedAt": null },
+    "review":         { "name": "Review Lead",     "status": "idle", "task": null, "startedAt": null },
+    "review-code":    { "name": "Code Review",     "status": "idle", "task": null, "startedAt": null },
+    "review-security":{ "name": "Security Review", "status": "idle", "task": null, "startedAt": null },
+    "research": { "name": "Research Agent",  "status": "idle",    "task": null, "startedAt": null }
+  },
+  "history": []
+}
+```
+
+## 技術スタック
+
+| レイヤー | 技術 |
+|----------|------|
+| フレームワーク | Next.js 15 (App Router) |
+| 言語 | TypeScript |
+| スタイリング | Tailwind CSS |
+| アイコン | lucide-react |
+
+## 著作者
+
+**Masanori Oishi** — [GitHub](https://github.com/masa3867)
+
+## ライセンス
+
+[MIT License](./LICENSE) © 2026 Masanori Oishi
